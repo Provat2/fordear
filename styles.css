@@ -1,0 +1,224 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background: radial-gradient(circle at top, #3a0074 0%, #050013 45%, #000000 100%);
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+/* Top heading section */
+.content {
+    text-align: center;
+    padding: 3rem 1.5rem 1rem;
+}
+
+h1 {
+    font-size: 3.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #ff73ff;
+    text-shadow:
+        0 0 8px #ff73ff,
+        0 0 18px #ff00ff,
+        0 0 32px #b400ff;
+    margin-bottom: 1rem;
+}
+
+#subtitle {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+    color: #fdf4ff;
+    text-shadow: 0 0 10px rgba(255, 180, 255, 0.7);
+}
+
+/* Container for all slides */
+.images-container {
+    max-width: 1200px;
+    margin: 0 auto 4rem auto;
+    padding: 0 1.5rem 3rem;
+}
+
+/* Each slide */
+.image-item {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    margin-top: 3rem;
+    padding: 2.3rem 2.6rem;
+    border-radius: 24px;
+    background: radial-gradient(circle at top left,
+            rgba(255, 0, 255, 0.25),
+            rgba(15, 0, 40, 0.95));
+    box-shadow:
+        0 0 30px rgba(255, 0, 255, 0.25),
+        0 0 70px rgba(120, 0, 255, 0.25);
+    overflow: hidden;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Soft moving light on slide background */
+.image-item::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: conic-gradient(from 220deg,
+            rgba(255, 0, 255, 0.12),
+            transparent,
+            rgba(0, 255, 255, 0.12),
+            transparent,
+            rgba(255, 0, 255, 0.12));
+    mix-blend-mode: screen;
+    opacity: 0.5;
+    animation: spinGlow 24s linear infinite;
+    pointer-events: none;
+}
+
+/* Note block (always on left visually on big screens) */
+.note {
+    position: relative;
+    flex: 1 1 260px;
+    max-width: 420px;
+    font-size: 1.1rem;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+    padding-left: 1rem;
+    border-left: 2px solid rgba(255, 255, 255, 0.7);
+}
+
+.note::before {
+    content: "❤";
+    position: absolute;
+    left: -0.9rem;
+    top: 0.2rem;
+    font-size: 1.1rem;
+    color: #ff9bff;
+    text-shadow: 0 0 10px #ff00ff;
+}
+
+/* Image block on the right */
+.image-wrapper {
+    position: relative;
+    flex: 1 1 260px;
+    max-width: 520px;
+    padding: 4px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #ff00ff, #ff6bff, #00e5ff);
+    box-shadow:
+        0 0 35px rgba(255, 0, 255, 0.7),
+        0 0 75px rgba(120, 0, 255, 0.7);
+    transform-origin: center;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.birthday-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 520px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+/* Floaty / hover animation on images */
+.image-wrapper:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow:
+        0 0 40px rgba(255, 0, 255, 0.9),
+        0 0 90px rgba(120, 0, 255, 0.9);
+}
+
+.image-wrapper {
+    animation: floatSoft 7s ease-in-out infinite alternate;
+}
+
+/* Simple entrance effect per slide (no JS needed) */
+.image-item {
+    animation: slideUpSoft 1.2s ease both;
+}
+
+.image-item:nth-child(odd) {
+    animation-delay: 0.1s;
+}
+
+.image-item:nth-child(even) {
+    animation-delay: 0.2s;
+}
+
+/* Keyframes */
+@keyframes spinGlow {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes floatSoft {
+    0% {
+        transform: translateY(0px) scale(1);
+    }
+
+    100% {
+        transform: translateY(-6px) scale(1.01);
+    }
+}
+
+@keyframes slideUpSoft {
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive tweaks */
+@media (max-width: 900px) {
+    h1 {
+        font-size: 2.6rem;
+    }
+
+    #subtitle {
+        font-size: 1.05rem;
+    }
+
+    .image-item {
+        padding: 1.8rem 1.6rem;
+    }
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2.1rem;
+        letter-spacing: 0.08em;
+    }
+
+    .image-item {
+        padding: 1.6rem 1.2rem;
+        gap: 1.5rem;
+    }
+
+    .note {
+        font-size: 1rem;
+        max-width: 100%;
+    }
+
+    .image-wrapper {
+        max-width: 100%;
+    }
+}
